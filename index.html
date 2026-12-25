@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Butterfly Explorer</title>
+  </head>
+  <body>
+    <canvas id="scene" aria-label="3D scene: a butterfly’s life cycle in a garden"></canvas>
+
+    <header class="title card">
+      <h1>Butterfly Explorer</h1>
+      <p class="species"><span id="spName"></span><em id="spSci"></em></p>
+      <nav class="stages" id="stages" aria-label="Life cycle stage"></nav>
+      <div class="views" role="group" aria-label="Camera view">
+        <span>View</span>
+        <button data-view="chase">Behind</button>
+        <button data-view="side">Side</button>
+        <button data-view="top">Top</button>
+        <button data-view="front">Front</button>
+        <button data-view="under">Below</button>
+      </div>
+    </header>
+
+    <aside class="panel card" id="panel">
+      <div class="tabs" role="tablist">
+        <button role="tab" id="tabWings" data-tab="wings" aria-controls="paneWings">Species</button>
+        <button role="tab" id="tabBody" data-tab="body" aria-controls="paneBody">Body parts</button>
+      </div>
+      <div class="panes">
+        <section id="paneWings" role="tabpanel" aria-labelledby="tabWings">
+          <div class="species-grid" id="speciesGrid"></div>
+          <article class="story">
+            <h2 id="colorTitle"></h2>
+            <p id="colorText"></p>
+            <p id="colorExtra" class="extra"></p>
+            <p id="spMeta" class="meta"></p>
+          </article>
+        </section>
+        <section id="paneBody" role="tabpanel" aria-labelledby="tabBody" hidden>
+          <label class="switch" id="xraySwitch">
+            <input type="checkbox" id="xray" />
+            <span class="track" aria-hidden="true"></span>
+            <span class="switch-text">See inside<small>Turns the body see-through</small></span>
+          </label>
+          <article class="story part-story" aria-live="polite">
+            <h2 id="partName"></h2>
+            <p id="partText"></p>
+          </article>
+          <h3 id="headOutside">Outside</h3>
+          <div class="chips" id="chipsOutside"></div>
+          <h3 id="headInside">Inside</h3>
+          <div class="chips" id="chipsInside"></div>
+          <h3 id="headCompare">The moth’s cocoon</h3>
+          <div class="chips" id="chipsCompare"></div>
+        </section>
+      </div>
+    </aside>
+
+    <footer class="dock" id="dock">
+      <div class="dock-row">
+      <div class="caption card" aria-live="polite">
+        <h2 id="modeTitle"></h2>
+        <p id="modeText"></p>
+        <p id="modeStat" class="stat"></p>
+      </div>
+      <div class="controls card">
+        <div class="modes" id="modes" role="group" aria-label="What it is doing"></div>
+        <div class="speed" role="group" aria-label="Speed">
+          <button id="pause" class="round" aria-label="Pause" aria-pressed="false">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+              <path class="i-pause" d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z" />
+              <path class="i-play" d="M4 2l10 6-10 6z" />
+            </svg>
+          </button>
+          <span class="speed-label">Speed</span>
+          <div class="seg" id="speeds"></div>
+        </div>
+      </div>
+      </div>
+    </footer>
+
+    <p class="hint" id="hint">Drag to look around · Scroll to zoom · Click any part of the animal</p>
+    <div id="labels"></div>
+    <div id="callout" hidden></div>
+    <div id="tooltip" hidden></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
